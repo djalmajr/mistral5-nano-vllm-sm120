@@ -64,5 +64,8 @@ COPY tuning/fp4-modules.json /tuning/fp4-modules.json
 # environment); any arguments passed to the container replace them entirely.
 COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 ENV NEMO_TRUNK=nvfp4 NEMO_FP8_HEAD=1 NEMO_CALIBRATE=0
+LABEL org.opencontainers.image.source="https://github.com/djalmajr/mistral5-nano-vllm-sm120" \
+      org.opencontainers.image.description="Mistral 5 Nano NVFP4 on x86_64 + RTX PRO 6000 (sm_120): vLLM with prebuilt FlashInfer JIT" \
+      org.opencontainers.image.licenses="Apache-2.0"
 EXPOSE 8000
 ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
