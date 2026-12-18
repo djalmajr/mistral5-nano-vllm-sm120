@@ -1,0 +1,32 @@
+name: build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: [self-hosted, linux, x64]
+    env:
+      TAG: ghcr.io/djalmajr/mistral5-nano-vllm-sm120:${{ github.sha }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build
+        run: ./build.sh
+      - name: Push
+        run: docker push "$TAG"
+      - name: Summary
+        run: |
+          {
+            echo "### mistral5-nano-vllm-sm120 @ ${GITHUB_SHA}"
+            echo ""
+            echo "- digest: $(docker image inspect --format '{{index .RepoDigests 0}}' "$TAG")"
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,28 @@
+mistral5-nano-vllm-sm120
+Copyright 2026 djalmajr. Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Derived from Mistral5-NemoChonk-Nano-NVFP4-DGX-Spark
+(https://github.com/sojufx/Mistral5-NemoChonk-Nano-NVFP4-DGX-Spark), Copyright 2026 sojufx,
+Apache-2.0. Kept from that recipe: patches/nemochonk-sm12x.diff (original file name
+nemochonk-sm121.diff), scripts/patch-flashinfer.py, tuning/fp4-modules.json and the engine
+layout. Changed here: retargeted from arm64/sm_121 (DGX Spark) to x86_64/sm_120 (RTX PRO 6000
+Blackwell) on a CUDA 13.0 base pinned by digest, with the x86_64 vLLM wheel; the thinking-cap
+fix from vllm-project/vllm PR #64372 (issue #64309) as patches/pr64372-reasoning.diff;
+FlashInfer JIT modules prebuilt at image build time (scripts/prebuild-jit.py); a container
+entrypoint with overridable defaults (docker-entrypoint.sh); scripts/smoke.py and
+scripts/download.sh; weights mounted by volume instead of downloaded at start.
+
+patches/nemochonk-sm12x.diff modifies Mistral's vLLM fork
+(https://github.com/mistral/Mistral5-NemoChonk-Preview, commit
+16916ca8d880553d3fa46e40715654c1b6d2f2c3), Apache-2.0, which is based on vLLM
+(https://github.com/vllm-project/vllm), Apache-2.0. patches/pr64372-reasoning.diff modifies
+vllm/config/reasoning.py of that fork; it is the change of vllm-project/vllm PR #64372,
+Apache-2.0. scripts/patch-flashinfer.py modifies FlashInfer 0.7.6.post1
+(https://github.com/flashinfer-ai/flashinfer), Apache-2.0, at image build time.
+
+This repository does not contain model weights. Mistral 5 Nano (NemoChonk 95B-A7B Preview) is
+(c) 2026 Mistral and is released under the Mistral 5 Ecosystem Open-Weight License; the
+weights served by this recipe, including any layers quantized at load time, remain under that
+license.
+
+This project is not affiliated with Mistral AI, NVIDIA, the vLLM project or FlashInfer.
